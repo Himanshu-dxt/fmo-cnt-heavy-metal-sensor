@@ -1,0 +1,257 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+
+\title{\textbf{Computational Validation of an FMO-CNT Heavy Metal Biosensor}}
+\author{Himanshu Kumar Dixit\\Government Engineering College, Ajmer\\\texttt{24me19@ecajmer.ac.in}}
+\date{August 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This report presents the computational validation of a room-temperature heavy metal biosensor based on the Fenna-Matthews-Olson (FMO) photosynthetic protein coupled to a carbon nanotube (CNT) field-effect transistor. Using the QuTiP quantum toolbox, we reproduced the FMO energy transfer dynamics from Ishizaki and Fleming (2009) and extended the model by incorporating an 8th site representing the CNT readout. Heavy metal binding was simulated by perturbing site energies. Systematic testing of all 7 FMO sites revealed that Site 7 provides the strongest response, with a 36.8\% signal drop upon metal binding—7 times above the 5\% detection threshold. These results validate the sensor concept computationally and provide a foundation for experimental implementation.
+\end{abstract}
+
+\section{Introduction}
+
+\subsection{Motivation}
+Heavy metal contamination of water sources is a critical public health issue in India, particularly in rural areas where access to laboratory testing is limited \cite{who2021}. Metals such as Lead, Mercury, and Cadmium pose serious health risks even at low concentrations. There is an urgent need for low-cost, portable, and rapid sensors for detecting these contaminants.
+
+\subsection{Quantum Biology and Photosynthetic Proteins}
+The Fenna-Matthews-Olson (FMO) complex is a photosynthetic protein found in green sulfur bacteria that efficiently transfers excitation energy through a network of 7 chlorophyll pigments. Since its crystal structure was first resolved by Fenna and Matthews in 1975 \cite{fenna1975chlorophyll}, the FMO complex has become a model system for studying energy transfer in biological systems.
+
+Adolphs and Renger (2006) \cite{adolphs2006proteins} developed a detailed Hamiltonian for the FMO complex, which has been widely used in theoretical studies. Ishizaki and Fleming (2009) \cite{ishizaki2009theoretical} showed that quantum coherence plays a role in energy transfer at room temperature, sparking interest in quantum biology.
+
+Recent work by Cao et al. (2020) \cite{cao2020quantum} has critically reexamined these claims, showing that long-lived coherences observed in experiments are primarily vibrational rather than electronic. Nevertheless, the FMO complex remains an excellent candidate for sensing applications due to its sensitive energy transfer network.
+
+\subsection{Carbon Nanotube Biosensors}
+Carbon nanotubes (CNTs) have emerged as promising materials for biosensing applications due to their exceptional electrical properties and sensitivity to local environmental changes \cite{cnfets2025review}. CNT field-effect transistors can detect single molecules and have been used for protein sensing \cite{aftab2024nanomaterials}.
+
+\subsection{This Work}
+In this work, we propose coupling the FMO complex to a semiconducting carbon nanotube to create a hybrid bio-electronic sensor. The CNT acts as a readout: when the FMO protein transfers energy to the CNT, it generates a measurable electrical signal. When heavy metals bind to the protein, they disrupt energy transfer, causing the CNT signal to drop. This concept is validated computationally using the QuTiP quantum toolbox \cite{qutip2023}.
+
+\section{Methods}
+
+\subsection{FMO Hamiltonian}
+The FMO complex was modeled using the 7-site Hamiltonian from Adolphs and Renger (2006) \cite{adolphs2006proteins}, as used by Ishizaki and Fleming (2009) \cite{ishizaki2009theoretical}. Site energies and electronic couplings (in cm\(^{-1}\)) are shown below:
+
+\begin{equation}
+H_{nm} = \begin{bmatrix}
+200 & -87.7 & 5.5 & -5.9 & 6.7 & -13.7 & -9.9 \\
+-87.7 & 320 & 30.8 & 8.2 & 0.7 & 11.8 & 4.3 \\
+5.5 & 30.8 & 0 & -53.5 & -2.2 & -9.6 & 6.0 \\
+-5.9 & 8.2 & -53.5 & 110 & -70.7 & -17.0 & -63.3 \\
+6.7 & 0.7 & -2.2 & -70.7 & 270 & 81.1 & -1.3 \\
+-13.7 & 11.8 & -9.6 & -17.0 & 81.1 & 420 & 39.7 \\
+-9.9 & 4.3 & 6.0 & -63.3 & -1.3 & 39.7 & 230
+\end{bmatrix}
+\end{equation}
+
+\subsection{CNT Readout}
+The CNT was added as an 8th site with the following parameters:
+
+\begin{itemize}
+    \item Site energy: 0 cm\(^{-1}\)
+    \item Coupling to Site 7: 15 cm\(^{-1}\)
+\end{itemize}
+
+This coupling strength was chosen based on typical values for inter-pigment couplings in the FMO complex. The extended 8-site Hamiltonian was solved using the Lindblad master equation with dephasing rate 50 cm\(^{-1}\) and temperature 300 K \cite{renger2012normal}.
+
+\subsection{Heavy Metal Simulation}
+Heavy metal binding was simulated by shifting the energy of individual FMO sites. Each of the 7 sites was tested with shifts of 30, 50, 80, and 100 cm\(^{-1}\). These shifts are consistent with typical changes in site energies observed in mutated or perturbed FMO complexes \cite{muh2007helices}. The CNT population was measured in each case and compared to the clean (no metal) condition.
+
+\subsection{Computational Tools}
+All simulations were performed using the QuTiP (Quantum Toolbox in Python) package \cite{qutip2023}, which provides efficient solvers for quantum master equations. The Lindblad master equation approach was chosen for its balance of accuracy and computational efficiency.
+
+\section{Results}
+
+\subsection{System Schematic}
+Figure 1 shows the conceptual design of the FMO-CNT sensor. Energy from the FMO complex (Sites 1-7) is transferred to the CNT (Site 8), generating an electrical signal that can be measured.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{system_schematic.png}
+\caption{Conceptual schematic of the FMO-CNT hybrid sensor showing energy transfer from the FMO complex to the carbon nanotube readout.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{Validation of FMO Dynamics}
+The Lindblad simulation reproduced the characteristic energy transfer dynamics of the FMO complex. Energy initiated on Site 1 transferred through the network and reached thermal equilibrium within approximately 3 ps, consistent with Ishizaki and Fleming (2009) \cite{ishizaki2009theoretical}. This confirms that our simulation setup is correct.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{validation_plot.png}
+\caption{Population dynamics of the 7-site FMO complex at 300 K, reproducing the results of Ishizaki and Fleming (2009). Site 1 (red) starts with full population and decays as energy transfers to other sites.}
+\label{fig:validation}
+\end{figure}
+
+\subsection{CNT Population Dynamics}
+Figure 3 shows the population dynamics of all 8 sites in the FMO+CNT system. The CNT (purple) receives approximately 8.67\% of the excitation energy, providing a measurable electrical signal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{cnt_population_dyn.png}
+\caption{Population dynamics of the 8-site system (7 FMO sites + CNT) at 300 K. The CNT (purple) reaches approximately 8.67\% population, serving as the sensor readout.}
+\label{fig:cnt_dyn}
+\end{figure}
+
+\subsection{Heavy Metal Binding Site Scan}
+The results of systematic testing of all 7 FMO sites are shown in Table 1 and Figure 4.
+
+\begin{table}[H]
+\centering
+\caption{Signal drop (\%) at each FMO site for various metal-induced energy shifts}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Site} & \textbf{30 cm\(^{-1}\)} & \textbf{50 cm\(^{-1}\)} & \textbf{80 cm\(^{-1}\)} & \textbf{100 cm\(^{-1}\)} \\
+\hline
+Site 1 & 0.1\% & 0.1\% & 0.2\% & 0.2\% \\
+Site 2 & 0.0\% & 0.0\% & 0.0\% & 0.1\% \\
+Site 3 & 0.1\% & 0.1\% & 0.2\% & 0.2\% \\
+Site 4 & 0.2\% & 1.2\% & 5.1\% & 8.9\% \\
+Site 5 & 0.4\% & 0.3\% & 0.2\% & 0.1\% \\
+Site 6 & 0.1\% & 0.5\% & 1.2\% & 2.3\% \\
+\textbf{Site 7} & \textbf{0.1\%} & \textbf{2.9\%} & \textbf{18.8\%} & \textbf{36.8\%} \\
+\hline
+\end{tabular}
+\label{tab:all_sites}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{possible_binding_sites.png}
+\caption{Comparison of signal drop across all 7 FMO sites at 100 cm\(^{-1}\) metal-induced shift. Site 7 shows the strongest response with 36.8\% signal drop.}
+\label{fig:all_sites}
+\end{figure}
+
+\subsection{Sensor Performance}
+Figure 5 shows the direct comparison between clean (no metal) and heavy metal-bound CNT population over time. The signal drop is clearly visible and reaches 36.8\%.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{sensor_performance_summary.png}
+\caption{CNT population dynamics: Clean vs Heavy Metal on Site 7. The signal drops from 8.67\% to 5.48\%, a 36.8\% reduction.}
+\label{fig:sensor_perf}
+\end{figure}
+
+\subsection{Best Detection Site}
+Site 7 showed the strongest response, with a 36.8\% signal drop at a 100 cm\(^{-1}\) energy shift. This is well above the 5\% detection threshold required for reliable sensing. The response curve for Site 7 is shown in Figure 6.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{best_binding_sites.png}
+\caption{CNT signal drop as a function of metal-induced energy shift at Site 7. The response reaches 36.8\% at 100 cm\(^{-1}\), well above the 5\% detection threshold.}
+\label{fig:site7}
+\end{figure}
+
+\section{Discussion}
+
+The results demonstrate that the FMO-CNT hybrid sensor concept is computationally viable. Site 7, the energy transfer exit site in the FMO complex, is the most sensitive to perturbation. This makes physical sense: if the "exit" is blocked by a heavy metal, energy cannot reach the CNT, causing the electrical signal to drop dramatically.
+
+The 36.8\% signal drop at Site 7 is large enough to be detected with simple electronics such as a lock-in amplifier and transimpedance amplifier. This suggests that a low-cost, portable sensor can be built using this design.
+
+These findings align with the broader context of quantum biology research. While Cao et al. (2020) \cite{cao2020quantum} showed that long-lived electronic coherences are not functionally significant in photosynthesis, the FMO complex's energy transfer network remains highly sensitive to environmental perturbations. This sensitivity, not quantum coherence, is the basis for our sensor.
+
+Recent perspectives by Khakurel et al. (2026) \cite{khakurel2026quantum} emphasize the importance of integrative approaches combining ultrafast spectroscopy and protein engineering. Our computational validation represents a necessary step in this direction.
+
+\section{Conclusion}
+
+We have validated the FMO-CNT heavy metal sensor computationally. The key findings are:
+
+\begin{itemize}
+    \item The simulation reproduces published FMO dynamics, confirming our setup is correct.
+    \item The CNT receives 8.67\% of the excitation energy under clean conditions.
+    \item Site 7 provides the strongest sensor response with a 36.8\% signal drop.
+    \item The sensor concept is physically viable and ready for experimental implementation.
+\end{itemize}
+
+Future work includes expressing the FMO protein in bacteria, fabricating the CNT chip, and testing the sensor with real heavy metal samples.
+
+\section*{Acknowledgments}
+
+The author thanks the scientist at the Department of Atomic Energy, Kolkata, for guidance on computational validation, and the QuTiP community for their open-source quantum simulation tools.
+
+\section*{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{who2021}
+World Health Organization (2021). \textit{Guidelines for Drinking-water Quality}, 4th ed.
+\url{https://www.who.int/publications/i/item/9789241549950}
+
+\bibitem{fenna1975chlorophyll}
+Fenna, R. E., \& Matthews, B. W. (1975).
+Chlorophyll arrangement in a bacteriochlorophyll protein from \textit{Chlorobium limicola}.
+\textit{Nature}, 258(5536), 573-577.
+
+\bibitem{adolphs2006proteins}
+Adolphs, J., \& Renger, T. (2006).
+How proteins trigger excitation energy transfer in the FMO complex of green sulfur bacteria.
+\textit{Biophysical Journal}, 91(8), 2778-2797.
+
+\bibitem{ishizaki2009theoretical}
+Ishizaki, A., \& Fleming, G. R. (2009).
+Theoretical examination of quantum coherence in a photosynthetic system at physiological temperature.
+\textit{Proceedings of the National Academy of Sciences}, 106(41), 17255-17260.
+
+\bibitem{muh2007helices}
+Muh, F., Madjet, M. E. A., Adolphs, J., Abdurahman, A., Rabenstein, B., Ishikita, H., ... \& Renger, T. (2007).
+$\alpha$-helices direct excitation energy flow in the Fenna-Matthews-Olson protein.
+\textit{Proceedings of the National Academy of Sciences}, 104(43), 16862-16867.
+
+\bibitem{renger2012normal}
+Renger, T., Klinger, A., Steinecker, F., Schmidt am Busch, M., Numata, J., \& Müh, F. (2012).
+Normal mode analysis of the spectral density of the Fenna-Matthews-Olson light-harvesting protein: How the protein dissipates the excess energy of excitons.
+\textit{The Journal of Physical Chemistry B}, 116(50), 14565-14580.
+
+\bibitem{engel2007evidence}
+Engel, G. S., Calhoun, T. R., Read, E. L., Ahn, T. K., Mančal, T., Cheng, Y. C., ... \& Fleming, G. R. (2007).
+Evidence for wavelike energy transfer through quantum coherence in photosynthetic systems.
+\textit{Nature}, 446(7137), 782-786.
+
+\bibitem{cao2020quantum}
+Cao, J., Cogdell, R. J., Coker, D. F., Duan, H. G., Hauer, J., Kleinekathöfer, U., ... \& Zigmantas, D. (2020).
+Quantum biology revisited.
+\textit{Science Advances}, 6(14), eaaz4888.
+
+\bibitem{lambert2013quantum}
+Lambert, N., Chen, Y. N., Cheng, Y. C., Li, C. M., Chen, G. Y., \& Nori, F. (2013).
+Quantum biology.
+\textit{Nature Physics}, 9(1), 10-18.
+
+\bibitem{khakurel2026quantum}
+Khakurel, K. P., Fuertes, G., \& Zoldák, G. (2026).
+Quantum biology using ultrafast integrative and molecular engineering tools: A perspective.
+\textit{Computational and Structural Biotechnology Journal}, 35(4), 0024.
+
+\bibitem{aftab2024nanomaterials}
+Aftab, S., et al. (2024).
+Nanomaterials-based field-effect transistor for protein sensing: New advances.
+\textit{ACS Sensors}, 9(1), 9-22.
+
+\bibitem{cnfets2025review}
+Carbon nanotube-based field-effect transistor biosensors for biomedical applications: Decadal developments and advancements (2016--2025).
+\textit{Biosensors}, 2025.
+
+\bibitem{qutip2023}
+Johansson, J. R., Nation, P. D., \& Nori, F. (2023).
+QuTiP: Quantum Toolbox in Python.
+\url{https://qutip.org/}
+
+\end{thebibliography}
+
+\end{document}
