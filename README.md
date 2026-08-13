@@ -77,7 +77,7 @@ This project computationally validates a room-temperature heavy metal biosensor 
 
 ### Figure 6: Site 7 Response Curve
 
-![Site 7 Response](plot/best_binding_sites.png)
+![Site 7 Response](plots/best_binding_sites.png)
 
 ---
 
