@@ -100,27 +100,13 @@ pip install qutip numpy matplotlib scipy jupyter
 
 ## How to Run
 
-### Option 1: Run All Scripts
+### Option 1: Run Jupyter Notebooks
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/fmo-cnt-heavy-metal-sensor.git
-cd fmo-cnt-heavy-metal-sensor
-
-# Run the simulations
-python scripts/cell1_fmo_dynamics.py
-python scripts/cell2_fmo_cnt.py
-python scripts/cell3_heavy_metal.py
-python scripts/cell4_all_sites.py
+jupyter notebook script/fmo_cnt_simulation.ipynb
 ```
 
-### Option 2: Run Jupyter Notebooks
-
-```bash
-jupyter notebook notebooks/fmo_cnt_simulation.ipynb
-```
-
-### Option 3: Google Colab (No Installation)
+### Option 2: Google Colab (No Installation)
 
 1. Open [Google Colab](https://colab.research.google.com)
 2. Upload the `.ipynb` notebook
@@ -141,20 +127,13 @@ fmo-cnt-heavy-metal-sensor/
 │   ├── sensor_performance_summary.png # Figure 5
 │   └── site7_response.png            # Figure 6
 │
-├── scripts/
-│   ├── cell1_fmo_dynamics.py         # FMO validation
-│   ├── cell2_fmo_cnt.py              # FMO + CNT
-│   ├── cell3_heavy_metal.py          # Heavy metal simulation
-│   └── cell4_all_sites.py            # All sites comparison
-│
-├── notebooks/
+├── script/
 │   └── fmo_cnt_simulation.ipynb      # Complete Jupyter notebook
 │
 ├── report/
 │   └── report.tex                    # LaTeX report
 │
 ├── README.md                         # This file
-├── requirements.txt                  # Python dependencies
 └── LICENSE                           # MIT License
 ```
 
